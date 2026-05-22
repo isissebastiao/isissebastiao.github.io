@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isis Sebastião — Plant Scientist & Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #1a2218;
+      --ink-mid:    #3d4f3a;
+      --ink-light:  #6b7d67;
+      --ink-faint:  #a8b8a4;
+      --leaf:       #2e5c3a;
+      --leaf-light: #e8f0e5;
+      --paper:      #faf9f6;
+      --paper-2:    #f2f0eb;
+      --line:       rgba(46,92,58,0.15);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,249,246,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4vw;
+      height: 60px;
+    }
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-light);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--leaf); }
+
+    /* ── HERO ── */
+    header {
+      padding: 140px 4vw 80px;
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: end;
+    }
+    .hero-text h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--leaf);
+    }
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-summary {
+      font-size: 1.05rem;
+      color: var(--ink-mid);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.6rem 1.3rem;
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--leaf);
+      color: #fff;
+      border: 1.5px solid var(--leaf);
+    }
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-outline {
+      background: transparent;
+      color: var(--leaf);
+      border: 1.5px solid var(--leaf);
+    }
+    .btn-outline:hover { background: var(--leaf-light); }
+
+    .hero-badge {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.8rem 1.5rem;
+      min-width: 180px;
+      text-align: center;
+    }
+    .badge-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--leaf);
+      line-height: 1;
+    }
+    .badge-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-top: 0.3rem;
+    }
+    .badges { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    /* ── LINKS ROW ── */
+    .contact-strip {
+      background: var(--ink);
+      padding: 1.2rem 4vw;
+    }
+    .contact-strip-inner {
+      max-width: 880px; margin: 0 auto;
+      display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;
+    }
+    .contact-strip a {
+      color: var(--ink-faint);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color .2s;
+    }
+    .contact-strip a:hover { color: #fff; }
+    .contact-strip svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 80px 4vw;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── INTERESTS ── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .interest-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--leaf);
+      border-radius: 0 4px 4px 0;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--ink-mid);
+      line-height: 1.4;
+    }
+
+    /* ── PUBLICATIONS ── */
+    .pub-list { display: flex; flex-direction: column; gap: 1.8rem; }
+    .pub {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 0 1.2rem;
+      align-items: start;
+    }
+    .pub-num {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--ink-faint);
+      font-weight: 400;
+      text-align: right;
+      padding-top: 2px;
+    }
+    .pub-body {}
+    .pub-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 0.3rem;
+    }
+    .pub-meta {
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      line-height: 1.5;
+    }
+    .pub-meta strong { color: var(--ink-mid); font-weight: 500; }
+    .pub-doi {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--leaf);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .pub-doi:hover { text-decoration: underline; }
+    .pub-badge {
+      display: inline-block;
+      background: var(--leaf-light);
+      color: var(--leaf);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+    .pub + .pub { padding-top: 1.8rem; border-top: 1px solid var(--line); }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 0 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-years {
+      font-size: 0.78rem;
+      color: var(--ink-light);
+      letter-spacing: 0.04em;
+      padding-top: 3px;
+    }
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .exp-org {
+      font-size: 0.82rem;
+      color: var(--leaf);
+      margin: 0.15rem 0 0.5rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .exp-desc {
+      font-size: 0.88rem;
+      color: var(--ink-mid);
+      line-height: 1.65;
+    }
+
+    /* ── CONFERENCES ── */
+    .conf-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .conf-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 0 1rem;
+      align-items: start;
+    }
+    .conf-year {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      font-weight: 500;
+      padding-top: 2px;
+    }
+    .conf-text {
+      font-size: 0.88rem;
+      color: var(--ink-mid);
+      line-height: 1.6;
+    }
+    .conf-event { color: var(--ink); font-weight: 500; }
+
+    /* ── AWARDS ── */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .award-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1.1rem 1.3rem;
+    }
+    .award-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+    .award-detail {
+      font-size: 0.78rem;
+      color: var(--ink-light);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--ink-faint);
+      text-align: center;
+      padding: 2.5rem 4vw;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    footer a { color: var(--ink-faint); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      header { grid-template-columns: 1fr; }
+      .badges { flex-direction: row; }
+      .exp-item { grid-template-columns: 1fr; }
+      .exp-years { margin-bottom: 0.3rem; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Isis Sebastião</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#conferences">Conferences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero-text fade-in">
+    <p class="hero-tagline">Plant Scientist &amp; Researcher</p>
+    <h1>Isis<br /><em>Sebastião</em></h1>
+    <p class="hero-summary">
+      Agronomist and Plant Scientist with a PhD in Biotechnology,
+      with over 10 years of applied research experience spanning biotechnology, molecular
+      biology, plant genetics and crop improvement. In my free time, I enjoy embroidering, reading books, and engaging in nature activities. 
+    </p>
+    <div class="hero-actions">
+      <a href="Isis_Sebastiao_CV_2026_english.pdf" download class="btn btn-primary">
+        ↓ Download CV
+      </a>
+      <a href="#publications" class="btn btn-outline">View Publications</a>
+    </div>
+  </div>
+
+  <div class="badges fade-in">
+    <div class="hero-badge">
+      <div class="badge-num">7</div>
+      <div class="badge-label">Publications</div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-num">10+</div>
+      <div class="badge-label">Years Research</div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-num">5</div>
+      <div class="badge-label">Conferences</div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="contact-strip-inner">
+    <a href="mailto:isisebastiao@gmail.com">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      isisebastiao@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/isis-sebastiao/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://scholar.google.com.br/citations?user=9EAvzOkAAAAJ&hl=pt-BR" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+      Google Scholar
+    </a>
+    <a href="tel:+5515981205685">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      +55 (15) 98120-5685
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Campinas – São Paulo, Brazil
+    </a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+  <p class="section-label">About</p>
+  <h2 class="section-title">Research Focus &amp;<br />Main Interests</h2>
+  <div class="interests-grid">
+    <div class="interest-card">Plant Molecular Biology &amp; Gene Regulation</div>
+    <div class="interest-card">Crop Improvement &amp; Plant Stress Adaptation</div>
+    <div class="interest-card">Sustainable Agriculture &amp; Climate Resilience</div>
+    <div class="interest-card">Protein Structure &amp; Function in Plant Systems</div>
+    <div class="interest-card">Integrative Approaches in Plant Science (Experimental &amp; Computational)</div>
+    <div class="interest-card">Plant Ecology, Conservation &amp; Science Education</div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications" class="fade-in">
+  <p class="section-label">Research Output</p>
+  <h2 class="section-title">Peer-Reviewed<br />Publications</h2>
+
+  <div class="pub-list">
+
+    <div class="pub">
+      <div class="pub-num">1</div>
+      <div class="pub-body">
+        <div class="pub-title">
+          <span class="pub-badge">Preprint</span>
+          bZIP63 misregulation affects growth and target gene expression under short-day photoperiods
+        </div>
+        <div class="pub-meta">
+          de A. Campos, R.; Carlson, P. T.; <strong>Sebastião, I.</strong>; Vieira, J. G. P.; Matiolli, C. C.; Viana, A. J. C.; Vincentz, M.
+          — <em>bioRxiv</em>, 2026
+        </div>
+        <a href="https://doi.org/10.64898/2026.03.21.713353" target="_blank" class="pub-doi">↗ doi.org/10.64898/2026.03.21.713353</a>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-num">2</div>
+      <div class="pub-body">
+        <div class="pub-title">Biophysical Characterization of Shrimp Hemocyanins: Stability and Emerging Biotechnological Applications</div>
+        <div class="pub-meta">
+          Ramos, L.; Souza, C. O.; <strong>Sebastião, I.</strong>; Bertini, G.; et al.
+          — <em>Biomolecules</em>, v. 15, p. 675, 2025
+        </div>
+        <a href="https://doi.org/10.3390/biom15050675" target="_blank" class="pub-doi">↗ doi.org/10.3390/biom15050675</a>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-num">3</div>
+      <div class="pub-body">
+        <div class="pub-title">Initial biophysical characterization of Amynthas gracilis giant extracellular hemoglobin (HbAg)</div>
+        <div class="pub-meta">
+          Oliveira, J. B. S.; Ramos, L.; Souza, C. O.; <strong>Sebastião, I.</strong>; et al.
+          — <em>European Biophysics Journal</em>, v. 49, p. 473–484, 2020
+        </div>
+        <a href="https://doi.org/10.1007/s00249-020-01455-8" target="_blank" class="pub-doi">↗ doi.org/10.1007/s00249-020-01455-8</a>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-num">4</div>
+      <div class="pub-body">
+        <div class="pub-title">Synergism of the Bacillus thuringiensis Cry1, Cry2, and Vip3 Proteins in Spodoptera frugiperda Control</div>
+        <div class="pub-meta">
+          Figueiredo, C. S.; Lemes, A. R. N.; <strong>Sebastião, I.</strong>; Desidério, J. A.
+          — <em>Applied Biochemistry and Biotechnology</em>, 2019
+        </div>
+        <a href="https://doi.org/10.1007/s12010-019-02952-z" target="_blank" class="pub-doi">↗ doi.org/10.1007/s12010-019-02952-z</a>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-num">5</div>
+      <div class="pub-body">
+        <div class="pub-title">Cry1Ac and Vip3Aa proteins from Bacillus thuringiensis targeting Cry toxin resistance in Diatraea flavipennella and Elasmopalpus lignosellus from sugarcane</div>
+        <div class="pub-meta">
+          Lemes, A. R. N.; Figueiredo, C. S.; <strong>Sebastião, I.</strong>; et al.
+          — <em>PeerJ</em>, v. 5, e2866, 2017
+        </div>
+        <a href="https://doi.org/10.7717/peerj.2866" target="_blank" class="pub-doi">↗ doi.org/10.7717/peerj.2866</a>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-num">6</div>
+      <div class="pub-body">
+        <div class="pub-title">Toxicidade e capacidade de ligação de proteínas Cry1 a receptores intestinais de Helicoverpa armigera (Lepidoptera: Noctuidae)</div>
+        <div class="pub-meta">
+          <strong>Sebastiao, I.</strong>; Lemes, A. R. N.; Figueiredo, C. S.; Polanczyk, R. A.; Desiderio, J. A.; Lemos, M. V. F.
+          — <em>Pesquisa Agropecuária Brasileira</em>, v. 50, p. 999–1005, 2015
+        </div>
+        <a href="https://doi.org/10.1590/S0100-204X2015001100002" target="_blank" class="pub-doi">↗ doi.org/10.1590/S0100-204X2015001100002</a>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-num">7</div>
+      <div class="pub-body">
+        <div class="pub-title">Development of microsatellite markers for Pimenta pseudocaryophyllus (Myrtaceae), a wild South American species</div>
+        <div class="pub-meta">
+          Morgante, P. G.; <strong>Sebastiao, I.</strong>; Silveira, L. E. D.; Mori, G. M.; Conte, M.; Coffani-Nunes, J. V.
+          — <em>American Journal of Botany</em>, v. 99, p. e434–e436, 2012
+        </div>
+        <a href="https://doi.org/10.3732/ajb.1200167" target="_blank" class="pub-doi">↗ doi.org/10.3732/ajb.1200167</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">Research &amp;<br />Professional Experience</h2>
+
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-years">2023 – 2025</div>
+      <div>
+        <div class="exp-role">Postdoctoral Researcher in Plant Genetics</div>
+        <div class="exp-org">UNICAMP — State University of Campinas · Funded by FAPESP</div>
+        <div class="exp-desc">Investigated metabolic regulators (bZIP1, bZIP53, bZIP63) under nutritional variation; developed in vitro culture protocols; collaborated with researchers from Yale University; presented at ICAR 2024 in San Diego, USA.</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-years">2023</div>
+      <div>
+        <div class="exp-role">Research Analyst</div>
+        <div class="exp-org">UNESP — São Paulo State University</div>
+        <div class="exp-desc">Applied research in bio-based production processes; executed bench-scale fermentation and metabolite quantification (HPLC, GC).</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-years">2018 – 2022</div>
+      <div>
+        <div class="exp-role">PhD Researcher in Biotechnology</div>
+        <div class="exp-org">UNESP — São Paulo State University · Funded by CNPq</div>
+        <div class="exp-desc">Research in structural biology focused on the HbAg protein; applied biophysical assays, AlphaFold, PyMOL, and bioinformatics tools (InterProScan, PROSITE) for molecular characterization.</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-years">2017</div>
+      <div>
+        <div class="exp-role">Plant Breeding Professor</div>
+        <div class="exp-org">UNESP — São Paulo State University</div>
+        <div class="exp-desc">Delivered theoretical and practical classes to ~50 agronomy undergraduates, including greenhouse activities with the Micro-Tom tomato model.</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-years">2013 – 2015</div>
+      <div>
+        <div class="exp-role">MSc Researcher in Agronomy</div>
+        <div class="exp-org">UNESP — São Paulo State University · Funded by CAPES</div>
+        <div class="exp-desc">Studied Helicoverpa armigera resistance to Cry proteins; demonstrated that combinations of Cry1 proteins are not recommended for transgenic development targeting this pest.</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-years">2009 – 2011</div>
+      <div>
+        <div class="exp-role">Undergraduate Researcher in Plant Genetics</div>
+        <div class="exp-org">UNESP · Funded by FAPESP</div>
+        <div class="exp-desc">Identified and validated 15 genetic markers for Pimenta pseudocaryophyllus, supporting conservation of the Atlantic Forest biome.</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-years">2012</div>
+      <div>
+        <div class="exp-role">Industrial Seed Processing Intern</div>
+        <div class="exp-org">Dow AgroSciences</div>
+        <div class="exp-desc">Developed three improvement projects at the Seed Processing Plant focused on pest control, ear reception optimization, and processing line efficiency.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONFERENCES -->
+<section id="conferences" class="fade-in">
+  <p class="section-label">Scientific Engagement</p>
+  <h2 class="section-title">Conference<br />Presentations</h2>
+
+  <div class="conf-list">
+    <div class="conf-item">
+      <div class="conf-year">2024</div>
+      <div class="conf-text">
+        <span class="conf-event">34th International Conference on Arabidopsis Research (ICAR 2024)</span> — San Diego, CA, USA.<br />
+        The influence of transcription factor bZIP63, bZIP1 and bZIP53 on energy homeostasis maintenance.
+      </div>
+    </div>
+    <div class="conf-item">
+      <div class="conf-year">2021</div>
+      <div class="conf-text">
+        <span class="conf-event">20th IUPAB Congress / 50th SBBq / 45th SBBf Annual Meeting</span> — Virtual.<br />
+        Identification and Prediction of HbAg D-Chain Sequence.
+      </div>
+    </div>
+    <div class="conf-item">
+      <div class="conf-year">2019</div>
+      <div class="conf-text">
+        <span class="conf-event">XLIV Congress of the Brazilian Biophysical Society (SBBf)</span> — Santos, Brazil.<br />
+        Interaction of monomer d of HbAg with the anionic surfactant SDS.
+      </div>
+    </div>
+    <div class="conf-item">
+      <div class="conf-year">2018</div>
+      <div class="conf-text">
+        <span class="conf-event">XLIII Congress of the Brazilian Biophysical Society (SBBf)</span> — Santos, Brazil.<br />
+        Purification and Estimation of the Isoelectric Point of the Monomer-d of HbAg.
+      </div>
+    </div>
+    <div class="conf-item">
+      <div class="conf-year">2014</div>
+      <div class="conf-text">
+        <span class="conf-event">XXV Brazilian Congress of Entomology (CBE 2014)</span> — Goiânia, Brazil.<br />
+        Susceptibility of Helicoverpa armigera to Cry1 proteins from Bacillus thuringiensis.
+      </div>
+    </div>
+    <div class="conf-item">
+      <div class="conf-year">2010</div>
+      <div class="conf-text">
+        <span class="conf-event">X Latin American Botanical Congress</span> — La Serena, Chile.<br />
+        Screening for Polymorphic SSR Loci in Pimenta pseudocaryophyllus (Myrtaceae).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="contact" class="fade-in">
+  <p class="section-label">Recognition &amp; Funding</p>
+  <h2 class="section-title">Awards &amp;<br />Scholarships</h2>
+
+  <div class="awards-grid" style="margin-bottom: 3.5rem;">
+    <div class="award-card">
+      <div class="award-title">FAPESP Post-Doctoral Scholarship</div>
+      <div class="award-detail">Process no. 2023/11182-4</div>
+    </div>
+    <div class="award-card">
+      <div class="award-title">FAPESP Technical Training Scholarship</div>
+      <div class="award-detail">Process no. 2022/16284-7</div>
+    </div>
+    <div class="award-card">
+      <div class="award-title">CNPq PhD Scholarship</div>
+      <div class="award-detail">Process no. 141022/2018-3</div>
+    </div>
+    <div class="award-card">
+      <div class="award-title">CAPES MSc Scholarship</div>
+      <div class="award-detail">Master's in Agronomy</div>
+    </div>
+    <div class="award-card">
+      <div class="award-title">Top of Class Honor Award</div>
+      <div class="award-detail">Agronomy — UNESP-Registro &amp; CREA-SP</div>
+    </div>
+    <div class="award-card">
+      <div class="award-title">FAPESP Scientific Initiation Scholarship</div>
+      <div class="award-detail">Process no. 2009/15964-0</div>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-top: 0;">Get in Touch</p>
+  <h2 class="section-title" style="margin-bottom: 1.5rem;">Contact</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+    <a href="mailto:isisebastiao@gmail.com" style="text-decoration:none;">
+      <div class="award-card" style="border-left: 3px solid var(--leaf);">
+        <div class="award-title">Email</div>
+        <div class="award-detail" style="color: var(--leaf);">isisebastiao@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/isis-sebastiao/" target="_blank" style="text-decoration:none;">
+      <div class="award-card" style="border-left: 3px solid var(--leaf);">
+        <div class="award-title">LinkedIn</div>
+        <div class="award-detail" style="color: var(--leaf);">linkedin.com/in/isis-sebastiao</div>
+      </div>
+    </a>
+    <a href="https://scholar.google.com.br/citations?user=9EAvzOkAAAAJ" target="_blank" style="text-decoration:none;">
+      <div class="award-card" style="border-left: 3px solid var(--leaf);">
+        <div class="award-title">Google Scholar</div>
+        <div class="award-detail" style="color: var(--leaf);">View citation profile</div>
+      </div>
+    </a>
+    <div class="award-card" style="border-left: 3px solid var(--leaf);">
+      <div class="award-title">Location</div>
+      <div class="award-detail">Campinas, São Paulo — Brazil</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Isis Sebastião · Plant Scientist &amp; Researcher</p>
+  <p style="margin-top: 0.4rem;"><a href="Isis_Sebastiao_CV_2026_english.pdf" download>Download full CV (PDF)</a></p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
